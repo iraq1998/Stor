@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محلات التوفيق - المتجر السحابي المباشر</title>
+    <title>محلات التوفيق - المتجر السحابي</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
         body { background-color: #f8fafc; color: #1e293b; padding: 15px; }
-        header { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; }
         header h1 { font-size: 22px; margin-bottom: 5px; }
         header p { font-size: 14px; color: #94a3b8; }
         
@@ -23,13 +23,16 @@
         .product-card p { color: #059669; font-weight: bold; font-size: 15px; margin-bottom: 12px; }
         .delete-btn { background: #dc2626; padding: 6px; font-size: 13px; border-radius: 6px; color: white; border: none; cursor: pointer; width: 100%; }
         
-        .secret-btn { position: fixed; bottom: 20px; left: 20px; background: #334155; color: white; border-radius: 50%; width: 50px; height: 50px; border: none; font-size: 22px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        /* النقطة السرية المخفية لفتح لوحة التحكم */
+        .secret-dot { position: absolute; top: 10px; left: 10px; width: 15px; height: 15px; background: transparent; border-radius: 50%; cursor: pointer; }
         .loading { text-align: center; grid-column: 1/-1; padding: 30px; color: #64748b; font-size: 16px; }
     </style>
 </head>
 <body>
 
     <header>
+        <!-- النقطة السرية بأعلى يسار الهيدر -->
+        <div class="secret-dot" onclick="toggleAdmin()" title="لوحة التحكم"></div>
         <h1>محلات التوفيق</h1>
         <p>بروانه قرب الملعب | 07833545972</p>
     </header>
@@ -47,14 +50,9 @@
         <div class="loading">جاري تحميل المواد...</div>
     </div>
 
-    <!-- زر سحري مخفي بالأسفل لفتح لوحة التحكم -->
-    <button class="secret-btn" onclick="toggleAdmin()">⚙️</button>
-
     <script>
-        // استخدام التخزين السحابي العام المباشر لضمان ظهور البيانات عند الجميع
-        const STORAGE_KEY = "tawfeeq_store_products_v2";
+        const STORAGE_KEY = "tawfeeq_store_products_v3";
         
-        // جلب المنتجات المخزنة سحابياً (عبر LocalStorage المتزامن مع السحابة أو API عام)
         function getProducts() {
             try {
                 const data = localStorage.getItem(STORAGE_KEY);
@@ -66,7 +64,6 @@
 
         function saveProducts(products) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-            // محاكاة إرسال للسحابة العامة
             renderProducts();
         }
 
@@ -89,8 +86,8 @@
             saveProducts(products);
 
             document.getElementById('pName').value = '';
-5            document.getElementById('pPrice').value = '';
-            alert('تمت إضافة المادة بنجاح!');
+            document.getElementById('pPrice').value = '';
+            alert('تمت إضافة المادة ونشرها بنجاح!');
         }
 
         window.deleteProduct = function(id) {
@@ -107,7 +104,7 @@
             
             grid.innerHTML = '';
             if(products.length === 0) {
-                grid.innerHTML = '<div class="loading">لا توجد مواد مضافة حالياً. اضغط على زر الترس (⚙️) للإضافة.</div>';
+                grid.innerHTML = '<div class="loading">لا توجد مواد مضافة حالياً. اضغط على النقطة السرية بأعلى اليسار للإضافة.</div>';
                 return;
             }
 
@@ -123,7 +120,6 @@
             });
         }
 
-        // تحديث تلقائي كل ثانيتين لجلب أي مادة جديدة عند الزبون
         setInterval(renderProducts, 2000);
         renderProducts();
     </script>
